@@ -30,7 +30,7 @@ func client(server_ip string, server_port string) {
 		for {
 			reader := bufio.NewReader(os.Stdin)
 			buf := make([]byte, 0, SEND_BUFFER_SIZE)
-			// CITATION: Lines 36 to INSERT LINE were inpired by 
+			// CITATION: Lines 36 to 49 were inpired by 
 			// https://stackoverflow.com/questions/52696921/reading-bytes-into-go-buffer-with-a-fixed-stride-size
 			for {
 				byteNum, readErr := io.ReadFull(reader, buf[:cap(buf)])
