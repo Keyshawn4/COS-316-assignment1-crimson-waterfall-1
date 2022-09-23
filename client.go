@@ -1,13 +1,17 @@
 /*****************************************************************************
  * client.go
- * Name:
- * NetId:
+ * Name: Mutemwa Masheke, Zohra Boumhaout, Keyshawn Felton
+ * NetId: mmasheke, zb1949, kefelton
  *****************************************************************************/
 
 package main
 
 import (
+	"bufio"
+	"fmt"
+	"io"
 	"log"
+	"net"
 	"os"
 )
 
@@ -17,7 +21,40 @@ const SEND_BUFFER_SIZE = 2048
  * Open socket and send message from stdin.
  */
 func client(server_ip string, server_port string) {
-
+	for {
+		conn, connErr := net.Dial("tcp", (server_ip + ":" + server_port))
+		if connErr != nil {
+			fmt.Fprintln(os.Stderr, connErr)
+			break
+		}
+		for {
+			reader := bufio.NewReader(os.Stdin)
+			buf := make([]byte, 0, SEND_BUFFER_SIZE)
+			// CITATION: Lines 36 to INSERT LINE were inpired by 
+			// https://stackoverflow.com/questions/52696921/reading-bytes-into-go-buffer-with-a-fixed-stride-size
+			for {
+				byteNum, readErr := io.ReadFull(reader, buf[:cap(buf)])
+				buf = buf[:byteNum]
+				if readErr != nil {
+					fmt.Println(readErr)
+					if len(buf) != 0 {
+						conn.Write(buf)
+						break
+					} else if (readErr == io.EOF || readErr != io.ErrUnexpectedEOF) {
+						conn.Write(buf)
+						break
+					} else {
+						fmt.Println(os.Stderr, readErr)
+						break
+					}
+				} else { // send the message to server
+					conn.Write(buf)
+				}
+			}
+			conn.Close()
+			os.Exit(0)
+		}
+	}
 }
 
 // Main parses command-line arguments and calls client function

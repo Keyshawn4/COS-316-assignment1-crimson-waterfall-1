@@ -1,13 +1,17 @@
 /*****************************************************************************
  * server.go
- * Name:
- * NetId:
+ * Name: Mutemwa Masheke, Zohra Boumhaout, Keyshawn Felton
+ * NetId: mmasheke, zb1949, kefelton
  *****************************************************************************/
 
 package main
 
 import (
+	"bufio"
+	"fmt"
+	"io"
 	"log"
+	"net"
 	"os"
 )
 
@@ -18,8 +22,46 @@ const RECV_BUFFER_SIZE = 2048
  * Print received message to stdout
  */
 func server(server_port string) {
+	socket, socketErr := net.Listen("tcp", ("127.0.0.1" + ":" + server_port))
+	
+	if socketErr != nil {
+		// handle error
+	}
+	
+	for {
+		for {
+			conn, connErr := socket.Accept()
 
+			if connErr != nil {
+				// handle error
+			}
+
+			for {
+				msgBytes := make([]byte, RECV_BUFFER_SIZE)
+				_, msgErr := bufio.NewReader(conn).Read(msgBytes)
+				msg := string(msgBytes[:])
+				if msgErr != nil {
+					if len(msg) != 0 {
+						fmt.Print(msg)
+						fmt.Println()
+						break
+					} else if (msgErr == io.EOF || msgErr != io.ErrUnexpectedEOF) {
+						fmt.Fprintln(os.Stderr, msgErr)
+						break
+					} else {
+						fmt.Fprintln(os.Stderr, msgErr)
+						break
+					}
+				} else {
+					fmt.Print(msg)
+				}
+			}
+			conn.Close()
+		}
+		socket.Close()
+	}
 }
+
 
 // Main parses command-line arguments and calls server function
 func main() {
