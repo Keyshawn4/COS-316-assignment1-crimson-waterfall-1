@@ -40,11 +40,12 @@ func server(server_port string) {
 			for {
 				msgBytes := make([]byte, RECV_BUFFER_SIZE)
 				_, msgErr := bufio.NewReader(conn).Read(msgBytes)
-				//msg := string(msgBytes[:])
+				msg := string(msgBytes[:])
+				//fmt.Println(msg)
 				if msgErr != nil {
 					if len(msgBytes) != 0 {
-						defer f.Flush()
-						f.Write(msgBytes)
+						f.WriteString(msg)
+						f.Flush()
 						break
 					} else if (msgErr == io.EOF || msgErr != io.ErrUnexpectedEOF) {
 						fmt.Fprintln(os.Stderr, msgErr)
@@ -54,8 +55,8 @@ func server(server_port string) {
 						break
 					}
 				} else {
-					defer f.Flush()
-					f.Write(msgBytes)
+					f.WriteString(msg)
+					f.Flush()
 				}
 			}
 			conn.Close()
