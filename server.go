@@ -60,8 +60,9 @@ func server(server_port string) {
 				}
 			}
 			conn.Close()
+			socket.Close()
 		}
-		socket.Close()
+		
 	}
 }
 
