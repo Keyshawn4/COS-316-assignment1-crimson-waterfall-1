@@ -33,7 +33,7 @@ func client(server_ip string, server_port string) {
 			// CITATION: Lines 36 to 49 were inpired by 
 			// https://stackoverflow.com/questions/52696921/reading-bytes-into-go-buffer-with-a-fixed-stride-size
 			for {
-				byteNum, readErr := io.ReadFull(reader, buf[:cap(buf)])
+				byteNum, readErr := reader.Read(buf[:cap(buf)])
 				buf = buf[:byteNum]
 				if readErr != nil {
 					//fmt.Println(readErr)
