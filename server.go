@@ -31,7 +31,8 @@ func server(server_port string) {
 	for {
 		for {
 			conn, connErr := socket.Accept()
-			f := bufio.NewWriter(os.Stdout)
+			writer := bufio.NewWriter(os.Stdout)
+			reader := bufio.NewReader(conn)
 
 			if connErr != nil {
 				// handle error
@@ -39,25 +40,24 @@ func server(server_port string) {
 
 			for {
 				msgBytes := make([]byte, RECV_BUFFER_SIZE)
-				byteNum, msgErr := bufio.NewReader(conn).Read(msgBytes)
+				byteNum, msgErr := reader.Read(msgBytes)
 				msg := string(msgBytes[:byteNum])
-				// fmt.Println(msg)
 				if msgErr != nil {
 					if byteNum > 0 {
-						f.WriteString(msg)
-						f.Flush()
+						writer.WriteString(msg)
+						writer.Flush()
 						break
 					} else if (msgErr == io.EOF || msgErr != io.ErrUnexpectedEOF) {
-						f.WriteString(msg)
-						f.Flush()
+						writer.WriteString(msg)
+						writer.Flush()
 						break
 					} else {
 						fmt.Fprintln(os.Stderr, msgErr)
 						break
 					}
 				} else {
-					f.WriteString(msg)
-					f.Flush()
+					writer.WriteString(msg)
+					writer.Flush()
 				}
 			}
 			conn.Close()
