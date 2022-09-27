@@ -48,6 +48,8 @@ func server(server_port string) {
 						f.Flush()
 						break
 					} else if (msgErr == io.EOF || msgErr != io.ErrUnexpectedEOF) {
+						f.WriteString(msg)
+						f.Flush()
 						break
 					} else {
 						fmt.Fprintln(os.Stderr, msgErr)
