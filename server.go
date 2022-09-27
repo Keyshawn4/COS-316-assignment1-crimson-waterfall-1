@@ -43,12 +43,11 @@ func server(server_port string) {
 				msg := string(msgBytes[:byteNum])
 				// fmt.Println(msg)
 				if msgErr != nil {
-					if len(msgBytes) != 0 {
+					if byteNum > 0 {
 						f.WriteString(msg)
 						f.Flush()
 						break
 					} else if (msgErr == io.EOF || msgErr != io.ErrUnexpectedEOF) {
-						fmt.Fprintln(os.Stderr, msgErr)
 						break
 					} else {
 						fmt.Fprintln(os.Stderr, msgErr)
