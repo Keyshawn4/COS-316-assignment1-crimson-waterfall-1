@@ -38,20 +38,16 @@ func client(server_ip string, server_port string) {
 				if readErr != nil {
 					//fmt.Println(readErr)
 					if len(buf) != 0 {
-						fmt.Println("1")
 						conn.Write(buf)
 						break
 					} else if (readErr == io.EOF || readErr != io.ErrUnexpectedEOF) {
-						fmt.Println("2")
 						conn.Write(buf)
 						break
 					} else {
-						fmt.Println("3")
 						fmt.Println(os.Stderr, readErr)
 						break
 					}
 				} else { // send the message to server
-					fmt.Println("4")
 					conn.Write(buf)
 				}
 			}

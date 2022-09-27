@@ -39,8 +39,8 @@ func server(server_port string) {
 
 			for {
 				msgBytes := make([]byte, RECV_BUFFER_SIZE)
-				_, msgErr := bufio.NewReader(conn).Read(msgBytes)
-				msg := string(msgBytes[:])
+				byteNum, msgErr := bufio.NewReader(conn).Read(msgBytes)
+				msg := string(msgBytes[:byteNum])
 				// fmt.Println(msg)
 				if msgErr != nil {
 					if len(msgBytes) != 0 {
@@ -60,9 +60,8 @@ func server(server_port string) {
 				}
 			}
 			conn.Close()
-			socket.Close()
 		}
-		
+		socket.Close()
 	}
 }
 
